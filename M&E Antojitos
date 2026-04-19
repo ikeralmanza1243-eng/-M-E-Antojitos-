@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&I Antojitos - Pide tus Bolis</title>
+    <style>
+        :root {
+            --rosa-fuerte: #d81b60;
+            --rosa-claro: #fce4ec;
+            --rosa-acento: #f06292;
+            --blanco: #ffffff;
+            --verde-wa: #25d366;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--rosa-claro);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: var(--rosa-fuerte);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        h1 { margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; }
+        .subtitle { margin-top: 5px; font-size: 0.9rem; opacity: 0.9; }
+
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 { 
+            color: var(--rosa-fuerte); 
+            font-size: 1.2rem; 
+            margin-top: 0; 
+            border-bottom: 2px solid var(--rosa-claro);
+            padding-bottom: 8px;
+        }
+
+        .sabor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .sabor-info .name { font-weight: 600; display: block; font-size: 1.1rem; }
+        .sabor-info .price { color: var(--rosa-acento); font-size: 0.9rem; }
+
+        .controles {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8f8f8;
+            padding: 5px 10px;
+            border-radius: 50px;
+        }
+
+        .btn-qty {
+            background: var(--rosa-fuerte);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-num { font-weight: bold; min-width: 20px; text-align: center; }
+
+        .footer-cart {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px 25px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 500px;
+            margin: auto;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+        }
+
+        .total-box span { display: block; }
+        .total-label { font-size: 0.8rem; color: #777; }
+        .total-amount { font-size: 1.6rem; font-weight: 800; color: var(--rosa-fuerte); }
+
+        .btn-enviar {
+            background-color: var(--verde-wa);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .spacer { height: 100px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>M&I ANTOJITOS</h1>
+    <div class="subtitle">Los mejores Bolis de Coapa 🧊✨</div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Bolis de Leche ($25)</h2>
+        <div id="seccion-leche"></div>
+    </div>
+
+    <div class="card">
+        <h2>Bolis de Agua ($20)</h2>
+        <div id="seccion-agua"></div>
+    </div>
+    <div class="spacer"></div>
+</div>
+
+<div class="footer-cart">
+    <div class="total-box">
+        <span class="total-label">Tu total:</span>
+        <span id="total-dinero" class="total-amount">$0.00</span>
+    </div>
+    <button class="btn-enviar" onclick="enviarWhatsApp()">Pedir por WhatsApp</button>
+</div>
+
+<script>
+    const menu = [
+        { id: 1, nombre: 'Mazapán', base: 'leche', precio: 25 },
+        { id: 2, nombre: 'Oreo', base: 'leche', precio: 25 },
+        { id: 3, nombre: 'Duvalín', base: 'leche', precio: 25 },
+        { id: 4, nombre: 'Coco', base: 'leche', precio: 25 },
+        { id: 5, nombre: 'Piña Colada', base: 'leche', precio: 25 },
+        { id: 6, nombre: 'Rompope', base: 'leche', precio: 25 },
+        { id: 7, nombre: 'Queso Zarzamora', base: 'leche', precio: 30 },
+        { id: 8, nombre: 'Mango con Chamoy', base: 'agua', precio: 20 },
+        { id: 9, nombre: 'Chamoy con Gomitas', base: 'agua', precio: 20 },
+        { id: 10, nombre: 'Jamaica con Chamoy', base: 'agua', precio: 20 },
+        { id: 11, nombre: 'Jamaica', base: 'agua', precio: 20 }
+    ];
+
+    let carrito = {};
+
+    function dibujarMenu() {
+        const divLeche = document.getElementById('seccion-leche');
+        const divAgua = document.getElementById('seccion-agua');
+        divLeche.innerHTML = '';
+        divAgua.innerHTML = '';
+
+        menu.forEach(item => {
+            const cantidad = carrito[item.id] || 0;
+            const estructura = `
+                <div class="sabor-item">
+                    <div class="sabor-info">
+                        <span class="name">${item.nombre}</span>
+                        <span class="price">$${item.precio}.00</span>
+                    </div>
+                    <div class="controles">
+                        <button class="btn-qty" onclick="modificar(${item.id}, -1)">-</button>
+                        <span class="qty-num">${cantidad}</span>
+                        <button class="btn-qty" onclick="modificar(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `;
+            if (item.base === 'leche') divLeche.innerHTML += estructura;
+            else divAgua.innerHTML += estructura;
+        });
+        recalcularTotal();
+    }
+
+    function modificar(id, valor) {
+        const actual = carrito[id] || 0;
+        const nuevo = actual + valor;
+        if (nuevo <= 0) delete carrito[id];
+        else carrito[id] = nuevo;
+        dibujarMenu();
+    }
+
+    function recalcularTotal() {
+        let cuentaTotal = 0;
+        menu.forEach(item => {
+            if (carrito[item.id]) {
+                cuentaTotal += item.precio * carrito[item.id];
+            }
+        });
+        document.getElementById('total-dinero').innerText = `$${cuentaTotal}.00`;
+    }
+
+    function enviarWhatsApp() {
+        let pedidoTexto = "¡Hola M%26I Antojitos! 👋 Tengo antojo de bolis.%0A%0AQuisiera el siguiente pedido:%0A%0A";
+        let granTotal = 0;
+        let tieneItems = false;
+
+        menu.forEach(item => {
+            if (carrito[item.id]) {
+                tieneItems = true;
+                const subtotal = item.precio * carrito[item.id];
+                pedidoTexto += `- ${carrito[item.id]} x Boli de ${item.nombre} ($${subtotal})%0A`;
+                granTotal += subtotal;
+            }
+        });
+
+        if (!tieneItems) {
+            alert("¡Agrega al menos un boli para tu antojo! 🧊");
+            return;
+        }
+
+        pedidoTexto += `%0A*Total a pagar: $${granTotal}.00*%0A%0A¿Me confirman si tienen disponibles? ✨`;
+        const telefono = "525580830028"; 
+        window.open(`https://wa.me/${telefono}?text=${pedidoTexto}`, '_blank');
+    }
+
+    dibujarMenu();
+</script>
+</body>
+</html>
